@@ -1,0 +1,491 @@
+<html>
+
+<head>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <!-- <link rel="stylesheet"
+  href="https://fonts.googleapis.com/css?family=Helvetica Neue"> -->
+
+</head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<style>
+    * {
+        padding: 0%;
+        margin: 0%;
+        scrollbar-width:thin;
+        scrollbar-color: black;
+    }
+
+    .body{
+        scrollbar-width: thin;
+    }
+
+    .All{
+        position: relative;
+        height:1000px;
+        z-index: 998;
+    }
+
+    .Hidden-List{
+        display:none;
+        transition: all 2.7s ease;
+    }
+   
+
+    .Header-Outer {
+        /* background-color: #047df5; */
+    }
+
+    .Header {
+        position: fixed;
+        z-index: 999;
+        width: 100%;
+        padding: 20px 15px;
+        display: flex;
+        justify-content: space-between;
+        background-color: #047df5;
+        color: white;
+    }
+
+    #Header-List {
+        width: 40%;
+        display: flex;
+        justify-content: space-around;
+        font-size: 24px;
+    }
+
+    .Header-Buttons{
+        width: 270px;
+        padding-right: 30px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    #Parchase-Button {
+        padding: 10px 40px;
+        border-radius: 50px;
+        font-size: 18px;
+        color: white;
+        border: 1px solid white;
+        background: none;
+    }
+
+    #List-Icon {
+        display: flex;
+        align-items: center;
+        font-size: 30px;
+        background: linear-gradient(to bottom left, #e78c4e, #f34d92);
+        padding: 0px 15px;
+        border-radius: 7px;
+        display: none;
+    }
+
+    #List-Icon i:nth-of-type(2){
+        display:none;
+    }
+
+    .Frontpage{
+        height: 800px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(190deg,#047df5,#63acf5,#4396e9,#4e1bda,#2e1bda,#f7238d,#f07d5a);
+        /* background: linear-gradient(190deg,#047df5,#63acf5,#4396e9,#4e1bda,#2e1bda,#f7238d,#f07d5a); */
+        color: white;
+        row-gap: 30px;
+    }
+    .Frontpage h1{
+        font-size: 68px;
+        display: flex;
+        text-align: center;
+        flex-wrap: wrap;
+        padding: 30px 200px;
+        
+    }
+    .Frontpage-box{
+        width: 70%;
+        padding: 50px;
+        display: flex;
+        justify-content: space-around;
+        border:none;
+        border-radius: 100px;
+        background: linear-gradient(5deg,#7eb2e6,#6050e9,#047df5);
+        /* background: linear-gradient(5deg,#7eb2e6,#6050e9,#047df5); */
+    }
+    .Frontpage-box div{
+        display: flex;        
+        flex-direction: column;
+        align-items: center;
+    }
+    .Frontpage-box h2{
+        font-size: 60px;
+        font: weight 20px;
+    }
+    .Frontpage-box p{
+        font-size: 22px;
+    }
+    .Frontpage-box .Box-middle{
+        display: none;
+    }
+    .Demopage{
+        display: flex;
+        width:100%;
+        flex-direction: column;
+        align-items: center;
+    }
+    .Demopage h2{
+
+        text-align: center;
+        padding: 20px 10%;
+        font-size: 45px;
+    }
+    .Demopage p{
+        padding-top: 70px;
+    }
+    .Demopage .Button{
+        width:auto;
+        padding:5px;
+        background: black;
+        border-radius: 100px;
+    }
+    .Button button{
+        padding: 15px 70px;
+        border-radius: 100px;
+        font-size: 20px;
+        border:none;
+    }
+    .Button .Button-Dark{
+        background-color: black;
+        color:white;
+    }
+    .Images-Box{
+        padding:100px 0px;
+        display: flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        row-gap: 70px;
+        column-gap:50px;
+        align-items: center;
+        height:300px;
+    }
+    .Card{
+        display: flex;
+        flex-direction: column;
+        row-gap: 30px ;
+        align-items: center;
+        height: auto;
+        width:350px;
+    }
+    .Card p{
+        font-size: 20px;
+    }
+    .Card .One{
+        border:black 2px solid;
+        border-radius: 20px;
+    }
+    .Card .Buttons{
+        opacity: 0;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items:center;
+        border: black 0px solid;
+        border-radius:20px;
+        transition: opacity 0.3s ease;
+        
+    }
+
+    .Card:hover {
+        filter: brightness(100%);
+    }
+    .Card:hover .Buttons{
+        opacity: 1; 
+        border-radius: 20px;
+    }
+    
+    
+    .Card button:nth-child(1){
+        background-color: rgb(247, 72, 41);
+        padding: 10px 40px;
+        color:white;
+        border-radius: 100px;
+        border:1px black solid;
+        font-weight: 800px;
+    }
+    .Card button:nth-of-type(2){
+        background-color: rgb(31, 115, 241);
+        padding: 10px 40px;
+        color:white;
+        border-radius: 100px;
+        border:1px black solid;
+        font-weight: 800px;
+    }
+
+
+/* ---------------------------------media for 1000px--------------------------------------- */
+    @media (max-width:1000px) {
+        #List-Icon {
+            display: flex;
+        }
+
+
+        .Hidden-List{
+        display: none;
+        position: fixed;
+        top:0%;
+        flex-direction: column;
+        align-items: center;
+        padding: 0% 0% 0% 0%;
+        height: 100%;
+        width: 40%;
+        z-index: 1000;
+        font-size: 28px;
+        color: white;
+        background: black;
+        display: none;
+    }
+    .Hidden-List img{
+        margin: 100px 0 40px 0px; 
+    }
+    #Hidden-Header-List{
+        display: flex;
+        flex-direction: column;
+        width:100%;
+        justify-content: center;
+        align-items: center;
+    }
+    #Hidden-Header-List div{    
+        display: flex;
+        justify-content: center;  
+        width: 100%; 
+        line-height: 50px;
+        border-top:dashed 1px white;
+        padding:0 auto;
+    }
+
+        #Header-List {
+            display: none;
+        }
+
+    .Frontpage{
+        padding-top: 0px;
+    }
+    .Frontpage h1{
+        font-size: 50px;
+        padding: 30px 50px;
+    }
+    .Frontpage-box h2{
+        font-size: 35px;
+    }
+    .Demopage h2{
+        text-align: center;
+        padding: 20px 5%;
+        font-size: 40px;
+    }
+
+    .Button button{
+        padding: 10px 30px;
+        border-radius: 100px;
+        font-size: 20px;
+        border:none;
+    }
+     }
+
+
+@media(max-width:760px){
+    .Frontpage-box #Box-middle{
+        display: none;
+    }
+    .Frontpage-box{
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .Frontpage-box .Box-middle{
+        text-align: center;
+        display: block;
+        width: 100%;
+        padding-bottom: 30px;
+    }
+    .Frontpage h1{
+        font-size: 40px;
+        padding: 30px 10px;
+    }
+
+}
+
+</style>
+
+
+
+<!--  ------------------------------------- Jquery ------------------------------------------  -->
+
+
+<script>
+
+    $(document).ready(function(){
+        $("#First-Icon").click(function(){
+            console.log("1")
+            $("#First-Icon").hide();
+            $("#Second-Icon").show();
+            $(".Hidden-List").css({"display":"flex","transform":"scale(1)"});
+        })     
+        
+        $("#Second-Icon").click(function(){
+            $("#Second-Icon").hide();
+            $("#First-Icon").show();
+            $(".Hidden-List").hide();
+        })  
+
+
+        $(".Button-Dark").click(function(){
+            $(".Button-Dark").css({backgroundColor:"white",color:"black"})
+            $(".Button-Light").css({backgroundColor:"black",color:"white"})
+        })
+        $(".Button-Light").click(function(){
+            $(".Button-Light").css({backgroundColor:"white",color:"black"})
+            $(".Button-Dark").css({backgroundColor:"black",color:"white"})
+        })
+
+
+        function checkWidth(){
+            var windowSize = $(window).width();
+
+            if (windowSize <= 1000) {
+                $('body').css('background-color','white');
+            } else {
+                $('body').css('background-color','white');
+                $("#Second-Icon").hide();
+                $("#First-Icon").show();
+                $(".Hidden-List").hide();
+            }
+        }
+
+        checkWidth();
+
+        $(window).resize(checkWidth);
+    })
+
+    $(document).ready(function(){
+        // if ($(window).width() > 1000){
+        //     $(".Hidden-List").hide();
+        // }
+        // else{
+        //     $("#First-Icon").click(function(){
+        //     $("#First-Icon").hide();
+        //     $("#Second-Icon").show();
+        //     $(".Hidden-List").css({"display":"flex"});
+        // })     
+        
+        // $("#Second-Icon").click(function(){
+        //     console.log("1")
+        //     $("#Second-Icon").hide();
+        //     $("#First-Icon").show();
+        //     $(".Hidden-List").hide();
+        // }) 
+        // }
+        
+    })
+
+</script>
+
+<body>
+    <div class="All">
+        <div class="Hidden-List">
+                <div><img src="https://srbthemes.kcubeinfotech.com/retro/retro/images/logo/logo_01.svg" /></div>
+                <div id="Hidden-Header-List">
+                    <div>Demo</div>
+                    <div>Features</div>
+                    <div>Pages</div>
+                </div>
+            </div>
+        <div class="Header-Outer">
+            <!-- <div class="Hidden-list">
+                <div><img src="https://srbthemes.kcubeinfotech.com/retro/retro/images/logo/logo_01.svg" /></div>
+                <div id="Hidden-Header-List">
+                    <div>Demo</div>
+                    <div>Features</div>
+                    <div>Pages</div>
+                </div>
+            </div> -->
+            <div class="Header">
+                <div><img src="https://srbthemes.kcubeinfotech.com/retro/retro/images/logo/logo_01.svg" /></div>
+                <div id="Header-List">
+                    <div>Demo</div>
+                    <div>Features</div>
+                    <div>Pages</div>
+                </div>
+                <div class="Header-Buttons">
+                    <div><button id="Parchase-Button">Parchase Now</button></div>
+                    <div id="List-Icon"><i id="First-Icon" class="fa-solid fa-bars"></i>
+                                        <i id="Second-Icon" class="fa-solid fa-xmark"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="Frontpage">
+            <div><img src="https://srbthemes.kcubeinfotech.com/retro/img/logo_01.svg"/></div>
+            <div><h1>AI Agency & Technology Laravel 12 Template</h1></div>
+            <div class="Frontpage-box">
+                <div class="Box-middle">
+                    <h2>Figma Included</h2>
+                    <p>Get it free & Save $11</p>
+                </div>
+                <br>
+                <div>
+                    <h2>16</h2>
+                    <p>Unique Home</p>
+                </div>
+                <div id="Box-middle">
+                    <h2>Figma Included</h2>
+                    <p>Get it free & Save $11</p>
+                </div>
+                <div>
+                    <h2>85+</h2>
+                    <p>Total Pages</p>
+                </div>
+            </div>
+        </div>
+        <div class="Demopage">
+            <div><p>DEMO</p></div>
+            <div><H2>Pre-Made Home, Inner pages & Dark version</H2></div>
+            <div><div class="Button">
+                    <button class="Button-Light">Light</button>
+                    <button class="Button-Dark">Dark</button>
+                </div>
+            </div>
+        </div>
+        <div class="Images-Box">
+            <div class="Card">
+                <div class="One" style="background-image:url(https://srbthemes.kcubeinfotech.com/retro/img/home01.jpg);height:200px;background-size:cover;width:350px;background-size: cover;"><div class="Buttons"><button>MULTIPLE</button><br><button>ONEPAGE</button></div></div>
+                <div><p>Sound Ai</p></div>
+            </div>
+            <div class="Card">
+                <div class="One" style="background-image:url(https://srbthemes.kcubeinfotech.com/retro/img/home02.jpg);height:200px;background-size:cover;width:350px;background-size: cover;"><div class="Buttons"><button>MULTIPLE</button><br><button>ONEPAGE</button></div></div>
+                <div><p>Text Generator Ai</p></div>
+            </div>
+            <div class="Card">
+                <div class="One" style="background-image:url(https://srbthemes.kcubeinfotech.com/retro/img/home03.jpg);height:200px;background-size:cover;width:350px;background-size: cover;"><div class="Buttons"><button>MULTIPLE</button><br><button>ONEPAGE</button></div></div>
+                <div><p>Chatbot Ai</p></div>
+            </div>
+            <div class="Card">
+                <div class="One" style="background-image:url(https://srbthemes.kcubeinfotech.com/retro/img/home04.jpg);height:200px;background-size:cover;width:350px;background-size: cover;"><div class="Buttons"><button>MULTIPLE</button><br><button>ONEPAGE</button></div></div>
+                <div><p>Video Ai</p></div>
+            </div>
+            <div class="Card">
+                <div class="One" style="background-image:url(https://srbthemes.kcubeinfotech.com/retro/img/home05.jpg);height:200px;background-size:cover;width:350px;background-size: cover;"><div class="Buttons"><button>MULTIPLE</button><br><button>ONEPAGE</button></div></div>
+                <div><p>Image Ai</p></div>
+            </div>
+            <div class="Card">
+                <div class="One" style="background-image:url(https://srbthemes.kcubeinfotech.com/retro/img/home06.jpg);height:200px;background-size:cover;width:350px;background-size: cover;"><div class="Buttons"><button>MULTIPLE</button><br><button>ONEPAGE</button></div></div>
+                <div><p>more</p></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
